@@ -1,0 +1,2014 @@
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #111318;
+  color: #f5f5f5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* =========================================
+   MAIN APP
+========================================= */
+
+.app {
+  min-height: 100vh;
+  width: 100%;
+  padding: 35px 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background: #111318;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: #f5f5f5;
+}
+
+.app-subtitle {
+  margin-top: 10px;
+  color: #a0a5b0;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.main-layout {
+  width: 100%;
+  max-width: 1100px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+
+  align-items: stretch;
+}
+
+/* =========================================
+   SAVED PLAYERS & GAME ROOM
+========================================= */
+
+.player-list,
+.game-room {
+  background: #1b1e25;
+  border: 1px solid #30343e;
+  border-radius: 16px;
+
+  padding: 24px;
+
+  min-width: 0;
+}
+
+.player-list h2,
+.game-room h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+/* =========================================
+   SAVED PLAYER LIST
+========================================= */
+
+.players-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-top: 20px;
+
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* =========================================
+   PLAYER CARD
+========================================= */
+
+.player-card {
+  width: 100%;
+
+  padding: 14px 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  background: #252832;
+  border: 1px solid #383d48;
+  border-radius: 10px;
+
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.15s;
+}
+
+.player-card:hover {
+  background: #2d323d;
+  transform: translateY(-1px);
+}
+
+.player-card.selected {
+  background: #24354a;
+  border-color: #4da3ff;
+}
+
+.player-name {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.player-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  flex-shrink: 0;
+}
+
+.player-add-button {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #353b47;
+  color: #ffffff;
+
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.player-add-button.selected {
+  background: #4da3ff;
+  color: #111318;
+}
+
+.delete-player-button {
+  padding: 7px 10px;
+
+  border: 1px solid #65383d;
+  border-radius: 7px;
+
+  background: #3a2529;
+  color: #ff7777;
+
+  font-size: 12px;
+
+  transition: 0.2s;
+}
+
+.delete-player-button:hover {
+  background: #572b31;
+  border-color: #a34b54;
+}
+
+/* =========================================
+   ADD PLAYER FORM
+========================================= */
+
+.add-player-form {
+  display: flex;
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.add-player-form input {
+  flex: 1;
+  min-width: 0;
+
+  padding: 12px 14px;
+
+  border: 1px solid #383d48;
+  border-radius: 9px;
+
+  outline: none;
+
+  background: #111318;
+  color: white;
+}
+
+.add-player-form input:focus {
+  border-color: #4da3ff;
+}
+
+.add-player-form input::placeholder {
+  color: #777e8b;
+}
+
+.add-player-form button {
+  padding: 12px 15px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: #4da3ff;
+  color: #111318;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  transition: background 0.2s;
+}
+
+.add-player-form button:hover {
+  background: #70b5ff;
+}
+
+/* =========================================
+   GAME ROOM
+========================================= */
+
+.game-room {
+  display: flex;
+  flex-direction: column;
+  height: 560px;
+  max-height: calc(100dvh - 40px);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.game-room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.player-count {
+  padding: 6px 10px;
+
+  border-radius: 20px;
+
+  background: #252832;
+  color: #a0a5b0;
+
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.game-room-players {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+  margin-bottom: 0;
+
+  /* The list scrolls inside the fixed Game Room instead of stretching it. */
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* =========================================
+   GAME ROOM PLAYER
+========================================= */
+
+.game-room-player {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 16px;
+
+  border: 1px solid #383d48;
+  border-radius: 10px;
+
+  background: #252832;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.game-room-player:hover {
+  background: #303540;
+  border-color: #555c69;
+}
+
+.game-room-player-name {
+  overflow-wrap: anywhere;
+}
+
+.remove-player-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 25px;
+  height: 25px;
+
+  border-radius: 50%;
+
+  color: #ff7777;
+  background: #3a2529;
+
+  font-size: 20px;
+  font-weight: 500;
+
+  flex-shrink: 0;
+}
+
+/* =========================================
+   CREATE GAME BUTTON
+========================================= */
+
+.create-game-button {
+  width: 100%;
+  flex: 0 0 auto;
+
+  margin-top: 0;
+  padding: 15px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #4da3ff;
+  color: #111318;
+
+  font-weight: 700;
+  font-size: 15px;
+
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+
+  cursor: pointer;
+}
+
+.create-game-button:not(:disabled):hover {
+  background: #70b5ff;
+}
+
+.create-game-button:disabled {
+  background: #353a45;
+  color: #777e8b;
+
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.create-game-message {
+  margin: 12px 0 0;
+
+  text-align: center;
+
+  color: #a0a5b0;
+  font-size: 13px;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.empty-message {
+  margin: 20px 0;
+
+  color: #858b97;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* =========================================
+   APP FOOTER
+========================================= */
+
+.app-footer {
+  margin-top: 35px;
+
+  color: #777e8b;
+  font-size: 13px;
+
+  text-align: center;
+}
+
+/* =========================================
+   ROLE REVEAL PAGE
+========================================= */
+
+.reveal-page {
+  min-height: 100svh;
+  width: 100%;
+
+  box-sizing: border-box;
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background: #111318;
+  color: white;
+
+  overflow-x: hidden;
+}
+
+/* Header */
+
+.reveal-header {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.reveal-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 3px;
+}
+
+.reveal-header p {
+  margin: 6px 0 0;
+  color: #9ca3af;
+}
+
+/* Progress */
+
+.reveal-progress {
+  margin-top: 12px;
+  color: #a0a5b0;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* Player name */
+
+.reveal-player-name-slot {
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.reveal-player-name-slot h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+/* =========================================
+   LARGE 3D FLIP CARD
+========================================= */
+
+.reveal-card-container {
+  /* Card stays within the available width and height */
+  width: min(95vw, calc((100dvh - 390px) * 0.673));
+  max-width: 100%;
+  aspect-ratio: 373 / 554;
+  max-height: calc(100dvh - 390px);
+  margin-top: 8px;
+  flex-shrink: 1;
+  min-height: 0;
+  perspective: 1400px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.reveal-card-inner {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  transform-style: preserve-3d;
+
+  transition:
+    transform 0.65s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+/* Flip the card */
+
+.reveal-card-container.card-flipped .reveal-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Card faces */
+
+.reveal-card-face {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  border-radius: 6px;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Back */
+
+.reveal-card-back {
+  transform: rotateY(0deg);
+}
+
+/* Role side */
+
+.reveal-card-front {
+  transform: rotateY(180deg);
+}
+
+/* Card images */
+
+.reveal-card-face img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  border-radius: 6px;
+
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* =========================================
+   REVEAL INSTRUCTION
+========================================= */
+
+.reveal-instruction {
+  height: 24px;
+  min-height: 24px;
+
+  margin: 10px 0 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  color: #9ca3af;
+  font-size: 13px;
+
+  flex-shrink: 0;
+}
+
+/* =========================================
+   FIXED TEAMMATE AREA
+========================================= */
+
+.reveal-teammates-slot {
+  width: min(100%, 400px);
+
+  height: 90px;
+  min-height: 90px;
+  max-height: 90px;
+
+  margin-top: 16px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  flex-shrink: 0;
+}
+
+.reveal-teammates-content {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  text-align: center;
+}
+
+.reveal-teammates-content h3 {
+  margin: 0 0 5px;
+
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #f0b45b;
+
+  flex-shrink: 0;
+}
+
+.reveal-teammates-list {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.reveal-teammate {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  padding: 3px 8px;
+
+  font-size: 14px;
+}
+
+.teammate-role {
+  color: #a0a5b0;
+  font-size: 12px;
+}
+
+/* =========================================
+   FIXED NAVIGATION AREA
+========================================= */
+
+.reveal-navigation {
+  width: min(100%, 400px);
+
+  height: 60px;
+  min-height: 60px;
+  max-height: 60px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-top: auto;
+
+  flex-shrink: 0;
+}
+
+.reveal-nav-button {
+  width: 100%;
+  height: 52px;
+
+  box-sizing: border-box;
+
+  padding: 14px 16px;
+
+  border: 1px solid #383d48;
+  border-radius: 12px;
+
+  background: #252832;
+  color: white;
+
+  font-weight: 600;
+  font-size: 15px;
+
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.reveal-nav-button:hover {
+  background: #343945;
+}
+
+/* =========================================
+   EXIT BUTTON
+========================================= */
+
+.reveal-exit-button {
+  margin-top: 8px;
+
+  padding: 10px 16px;
+
+  border: none;
+  background: transparent;
+
+  color: #8c929e;
+  font-size: 13px;
+
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.reveal-exit-button:hover {
+  color: #ffffff;
+}
+
+/* =========================================
+   RESPONSIVE — TABLETS
+========================================= */
+
+@media (max-width: 850px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+
+  .player-list,
+  .game-room {
+    padding: 20px;
+  }
+
+  .app-header {
+    margin-bottom: 25px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE MAIN APP
+========================================= */
+
+@media (max-width: 500px) {
+  .app {
+    padding: 25px 14px;
+  }
+
+  .app-header h1 {
+    font-size: 2rem;
+    letter-spacing: 3px;
+  }
+
+  .main-layout {
+    gap: 16px;
+  }
+
+  .player-list,
+  .game-room {
+    padding: 16px;
+  }
+
+  .add-player-form {
+    flex-direction: column;
+  }
+
+  .add-player-form button {
+    width: 100%;
+  }
+
+  .game-room-header {
+    align-items: flex-start;
+  }
+
+  .game-room-header h2 {
+    font-size: 1.15rem;
+  }
+
+  .player-count {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   SHORT SCREENS
+========================================= */
+
+@media (max-height: 700px) {
+  .reveal-page {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .reveal-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .reveal-header p {
+    margin-top: 3px;
+  }
+
+  .reveal-progress {
+    margin-top: 6px;
+  }
+
+  .reveal-player-name-slot {
+    margin-top: 4px;
+    height: 36px;
+    min-height: 36px;
+  }
+
+  .reveal-card-container {
+    width: min(95vw, 55vh);
+    margin-top: 4px;
+  }
+
+  .reveal-instruction {
+    margin-top: 5px;
+  }
+
+  .reveal-teammates-slot {
+    height: 75px;
+    min-height: 75px;
+    max-height: 75px;
+    margin-top: 12px;
+  }
+
+  .reveal-navigation {
+    height: 50px;
+    min-height: 50px;
+    max-height: 50px;
+    margin-top: auto;
+  }
+
+  .reveal-nav-button {
+    height: 44px;
+    padding: 10px 14px;
+  }
+
+  .reveal-exit-button {
+    margin-top: 4px;
+    padding: 6px 12px;
+  }
+}
+
+
+/* =========================
+   GAME BOARD
+========================= */
+
+.game-board-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.game-board-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.game-board-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 3px;
+}
+
+.game-board-header p {
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+.game-board-grid {
+  width: 100%;
+  max-width: 700px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.game-board-player {
+  min-height: 100px;
+  padding: 16px 10px;
+  border: 2px solid #777;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.game-board-player:active {
+  transform: scale(0.97);
+}
+
+.game-board-player-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.game-board-hint {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.game-board-party {
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+.game-board-party.Liberal {
+  color: #4da3ff;
+}
+
+.game-board-party.Fascist {
+  color: #e05252;
+}
+
+.game-board-player.party-revealed {
+  border-color: #aaa;
+}
+
+.game-board-back-button {
+  margin-top: 28px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .game-board-grid {
+    gap: 10px;
+  }
+
+  .game-board-player {
+    min-height: 85px;
+    padding: 12px 8px;
+  }
+
+  .game-board-player-name {
+    font-size: 0.95rem;
+  }
+}
+
+.game-board-player.player-locked {
+  opacity: 0.35;
+  cursor: not-allowed;
+  filter: grayscale(1);
+  transform: none;
+}
+
+.game-board-player.player-locked:active {
+  transform: none;
+}
+
+.game-board-status {
+  margin-bottom: 18px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+/* =========================================
+   MOBILE OPTIMIZATION
+========================================= */
+
+/* Phones and narrow screens */
+@media (max-width: 600px) {
+  .game-room {
+    height: 560px;
+    max-height: calc(100dvh - 40px);
+    min-height: 0;
+  }
+
+  .game-room-players {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+  }
+
+  /* Main app */
+  .app {
+    padding: 20px 12px;
+  }
+
+  .app-header {
+    margin-bottom: 20px;
+  }
+
+  .app-header h1 {
+    font-size: clamp(1.6rem, 8vw, 2.2rem);
+    letter-spacing: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  .app-subtitle {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .main-layout {
+    width: 100%;
+    gap: 14px;
+  }
+
+  .player-list,
+  .game-room {
+    padding: 15px;
+    border-radius: 13px;
+  }
+
+  .player-list h2,
+  .game-room h2 {
+    font-size: 1.15rem;
+  }
+
+  /* Player cards */
+  .player-card,
+  .game-room-player {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .player-name,
+  .game-room-player-name {
+    font-size: 14px;
+  }
+
+  .player-card-actions {
+    gap: 7px;
+  }
+
+  .player-add-button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .delete-player-button {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  /* Add-player input */
+  .add-player-form {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .add-player-form input {
+    padding: 11px;
+    font-size: 14px;
+  }
+
+  .add-player-form button {
+    width: auto;
+    padding: 11px 12px;
+  }
+
+  /* Game Room */
+  .game-room-header {
+    flex-wrap: wrap;
+  }
+
+  .player-count {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+
+  .create-game-button {
+    padding: 14px;
+  }
+
+  /* Role Reveal page */
+  .reveal-page {
+    padding: 10px 12px;
+    min-height: 100svh;
+    min-height: 100dvh;
+  }
+
+  .reveal-header h1 {
+    font-size: clamp(1.4rem, 7vw, 1.8rem);
+    letter-spacing: 2px;
+  }
+
+  .reveal-progress {
+    font-size: 12px;
+    margin-top: 8px;
+  }
+
+  .reveal-player-name-slot {
+    height: 42px;
+    min-height: 42px;
+    margin-top: 10px;
+  }
+
+  .reveal-player-name-slot h1,
+  .reveal-player-name-slot h2 {
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    margin: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  /* Role card scales to phone screen */
+   .reveal-card-container {
+     width: min(92vw, calc((100dvh - 390px) * 0.673));
+     max-height: calc(100dvh - 390px);
+     margin-top: 6px;
+   }
+
+  .reveal-card-face {
+    border-radius: 8px;
+  }
+
+  .reveal-card-face img {
+    border-radius: 8px;
+  }
+
+  .reveal-instruction {
+    font-size: 12px;
+    padding: 0 5px;
+    margin-top: 8px;
+  }
+
+  /* Teammates */
+  .reveal-teammates-slot {
+    width: min(100%, 360px);
+    height: 80px;
+    min-height: 80px;
+    max-height: 80px;
+    margin-top: 18px;
+  }
+
+  .reveal-teammates-content h3 {
+    font-size: 11px;
+  }
+
+  .reveal-teammate {
+    gap: 6px;
+    font-size: 13px;
+    padding: 3px 5px;
+  }
+
+  .teammate-role {
+    font-size: 11px;
+  }
+
+  /* Navigation */
+  .reveal-navigation {
+    width: min(100%, 360px);
+    height: 54px;
+    min-height: 54px;
+    max-height: 54px;
+    margin-top: auto;
+  }
+
+  .reveal-nav-button {
+    height: 48px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+
+  .reveal-exit-button {
+    margin-top: 4px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  /* Game Board */
+  .game-board-page {
+    padding: 18px 12px;
+    min-height: 100svh;
+    min-height: 100dvh;
+  }
+
+  .game-board-header {
+    margin-bottom: 18px;
+  }
+
+  .game-board-header h1 {
+    font-size: clamp(1.4rem, 7vw, 1.8rem);
+    letter-spacing: 2px;
+  }
+
+  .game-board-header p {
+    margin-top: 5px;
+    font-size: 14px;
+  }
+
+  .game-board-status {
+    font-size: 12px;
+    margin-bottom: 14px;
+    padding: 0 5px;
+  }
+
+  .game-board-grid {
+    gap: 10px;
+  }
+
+  .game-board-player {
+    min-height: 88px;
+    padding: 12px 6px;
+    border-radius: 9px;
+    gap: 8px;
+  }
+
+  .game-board-player-name {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .game-board-hint {
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .game-board-party {
+    font-size: 13px;
+  }
+
+  .game-board-back-button {
+    width: min(100%, 360px);
+    margin-top: 22px;
+    padding: 13px 18px;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 380px) {
+  .app {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .player-list,
+  .game-room {
+    padding: 12px;
+  }
+
+  .reveal-page {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .reveal-teammates-slot {
+    height: 72px;
+    min-height: 72px;
+    max-height: 72px;
+  }
+
+  .game-board-page {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .game-board-grid {
+    gap: 8px;
+  }
+
+  .game-board-player {
+    min-height: 78px;
+    padding: 10px 5px;
+  }
+
+  .game-board-player-name {
+    font-size: 13px;
+  }
+}
+
+/* Landscape phones with limited height */
+@media (max-height: 500px) and (orientation: landscape) {
+  .reveal-page {
+    padding: 5px 12px;
+  }
+
+  .reveal-header h1 {
+    font-size: 1.2rem;
+  }
+
+  .reveal-progress {
+    margin-top: 3px;
+  }
+
+  .reveal-player-name-slot {
+    height: 30px;
+    min-height: 30px;
+    margin-top: 2px;
+  }
+
+  .reveal-player-name-slot h1,
+  .reveal-player-name-slot h2 {
+    font-size: 1rem;
+  }
+
+  .reveal-card-container {
+    width: min(45vw, 55dvh);
+    margin-top: 2px;
+  }
+
+  .reveal-instruction {
+    margin-top: 3px;
+    height: 18px;
+    min-height: 18px;
+    font-size: 11px;
+  }
+
+  .reveal-teammates-slot {
+    height: 45px;
+    min-height: 45px;
+    max-height: 45px;
+    margin-top: 2px;
+  }
+
+  .reveal-navigation {
+    height: 42px;
+    min-height: 42px;
+    max-height: 42px;
+    margin-top: auto;
+  }
+
+  .reveal-nav-button {
+    height: 38px;
+    padding: 7px 12px;
+  }
+
+  .reveal-exit-button {
+    margin-top: 2px;
+    padding: 4px 8px;
+  }
+}
+
+
+/* =========================================
+   TOUCH / SELECTION SAFETY
+   ========================================= */
+
+/* Prevent accidental selection and long-press menus in the game UI. */
+#root,
+#root * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Text entry fields remain selectable and editable. */
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Preserve normal button taps while cards keep their hold gesture. */
+button {
+  touch-action: manipulation;
+}
+
+.player-card,
+.game-room-player,
+.game-board-player,
+.reveal-card-container,
+.reveal-card-inner {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+
+/* =========================================
+   GAME ROOM PLAYER-COUNT RULES BAR
+   ========================================= */
+
+.game-room-rules {
+  display: block;
+  flex: 0 0 auto;
+  min-height: 18px;
+  margin: 10px 0 12px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-room-rules strong {
+  font-size: inherit;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.game-room-rules span {
+  font-size: inherit;
+  color: #d1d5db;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-room-rules--red {
+  color: #ff5b65;
+}
+
+.game-room-rules--acid-green {
+  color: #b7ff36;
+}
+
+.game-room-rules--violet {
+  color: #b78aff;
+}
+
+@media (max-width: 600px) {
+  .game-room-rules {
+    margin: 9px 0 11px;
+    padding: 0;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+
+  .game-room-rules strong {
+    font-size: inherit;
+  }
+
+  .game-room-rules span {
+    font-size: inherit;
+  }
+
+
+/* Saved players: visually freeze unselected cards at the 10-player limit */
+.player-card.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.player-card.disabled .player-add-button {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+}
+
+/* Game Room layout: only the player list scrolls */
+.game-room {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.game-room-header {
+  flex: 0 0 auto;
+}
+
+.game-room-players {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.game-room-player {
+  flex: 0 0 auto;
+}
+
+.game-room-rules {
+  flex: 0 0 auto;
+}
+
+.create-game-button {
+  flex: 0 0 auto;
+}
+
+
+/* Improve Game Room rules readability on phones */
+@media (max-width: 600px) {
+  .game-room-rules {
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+
+  .game-room-rules strong,
+  .game-room-rules span {
+    font-size: inherit;
+  }
+}
+
+
+/* Game Room action buttons */
+.game-room-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.game-room-actions button {
+  flex: 1;
+  width: 50%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 8px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.game-room-actions .create-game-button {
+  margin-top: 0;
+  background: #4da3ff;
+  color: #111318;
+}
+
+.game-room-actions .create-room-online-button {
+  background: #353b47;
+  color: #ffffff;
+}
+
+.game-room-actions .create-game-button:disabled {
+  background: #353a45;
+  color: #777e8b;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+@media (max-width: 380px) {
+  .game-room-actions {
+    gap: 8px;
+  }
+
+  .game-room-actions button {
+    font-size: 12px;
+    padding: 12px 5px;
+  }
+}
+
+
+
+/* Keep reveal navigation anchored to the viewport bottom at every screen height. */
+.reveal-navigation {
+  position: fixed;
+  left: 50%;
+  bottom: 58px;
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 400px);
+  height: 54px;
+  min-height: 54px;
+  max-height: 54px;
+  margin: 0;
+  z-index: 20;
+}
+
+.reveal-exit-button {
+  position: fixed;
+  left: 50%;
+  bottom: 25px;
+  transform: translateX(-50%);
+  margin: 0;
+  z-index: 20;
+}
+
+/* Slightly tighten the fixed controls on very short landscape screens. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .reveal-navigation {
+    bottom: 46px;
+    height: 38px;
+    min-height: 38px;
+    max-height: 38px;
+  }
+
+  .reveal-exit-button {
+    bottom: 5px;
+  }
+}
+
+
+/* Responsive role card: use more available vertical space without covering text or controls. */
+.reveal-page {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+.reveal-card-container {
+  width: min(calc(100vw - 32px), calc((100dvh - 350px) * 0.673));
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 350px);
+  aspect-ratio: 373 / 554;
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+/* Very short landscape displays need a smaller reserved layout allowance. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .reveal-page {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .reveal-card-container {
+    width: min(calc(100vw - 32px), calc((100dvh - 230px) * 0.673));
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 230px);
+  }
+}
+
+.reveal-player-name-slot {
+  margin-top: 15px !important;
+}
+
+/* =========================================
+   ROLE REVEAL — RESPONSIVE, NON-OVERLAPPING LAYOUT
+   ========================================= */
+
+/* Keep every reveal element in normal document flow.
+   The navigation uses remaining space only when there is room;
+   it never floats over the team information. */
+.reveal-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding: 12px 16px 12px !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.reveal-player-name-slot {
+  margin-top: clamp(8px, 1.8dvh, 15px) !important;
+  flex: 0 0 44px;
+}
+
+.reveal-card-container {
+  width: min(calc(100vw - 32px), calc((100dvh - 365px) * 0.673));
+  max-width: calc(100vw - 32px);
+  height: auto;
+  max-height: calc(100dvh - 365px);
+  aspect-ratio: 373 / 554;
+  flex: 0 1 auto;
+  min-height: 120px;
+  margin-top: clamp(4px, 1dvh, 8px);
+}
+
+/* Team section grows when needed and its typography adapts to screen width. */
+.reveal-teammates-slot {
+  width: min(100%, 400px);
+  height: auto;
+  min-height: clamp(66px, 12dvh, 90px);
+  max-height: none;
+  margin-top: clamp(8px, 1.8dvh, 16px);
+  flex: 0 0 auto;
+}
+
+.reveal-teammates-content {
+  height: auto;
+  min-height: inherit;
+  overflow: visible;
+}
+
+.reveal-teammates-content h3 {
+  font-size: clamp(0.8rem, 3.2vw, 1rem) !important;
+  line-height: 1.25;
+  margin-bottom: clamp(3px, 0.8dvh, 6px);
+}
+
+.reveal-teammate {
+  padding: 2px 4px;
+  line-height: 1.3;
+}
+
+.reveal-teammate span {
+  display: block;
+  max-width: 100%;
+  font-size: clamp(0.78rem, 3.1vw, 1rem) !important;
+  line-height: 1.3 !important;
+  overflow-wrap: anywhere;
+}
+
+.reveal-teammates-list {
+  overflow: visible;
+}
+
+/* Navigation remains at the bottom when space permits, but stays in flow. */
+.reveal-navigation {
+  position: static;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  width: min(100%, 400px);
+  height: 54px;
+  min-height: 54px;
+  max-height: 54px;
+  margin: auto 0 0;
+  z-index: auto;
+  flex: 0 0 auto;
+}
+
+.reveal-exit-button {
+  position: static;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  margin: 4px 0 0;
+  padding: 8px 12px;
+  flex: 0 0 auto;
+}
+
+/* Short screens: shrink the card first, never the team text underneath it. */
+@media (max-height: 700px) {
+  .reveal-page {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .reveal-card-container {
+    width: min(calc(100vw - 32px), calc((100dvh - 330px) * 0.673));
+    max-height: calc(100dvh - 330px);
+    min-height: 105px;
+  }
+
+  .reveal-teammates-slot {
+    min-height: 62px;
+    margin-top: 7px;
+  }
+
+  .reveal-navigation {
+    margin-top: auto;
+  }
+}
+
+/* Very short landscape displays use compact controls while preserving flow. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .reveal-page {
+    padding: 5px 16px 6px !important;
+  }
+
+  .reveal-player-name-slot {
+    flex-basis: 30px;
+    margin-top: 2px !important;
+  }
+
+  .reveal-card-container {
+    width: min(calc(100vw - 32px), calc((100dvh - 185px) * 0.673));
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 185px);
+    min-height: 85px;
+    margin-top: 2px;
+  }
+
+  .reveal-instruction {
+    height: 18px;
+    min-height: 18px;
+    margin-top: 3px;
+  }
+
+  .reveal-teammates-slot {
+    min-height: 42px;
+    margin-top: 3px;
+  }
+
+  .reveal-teammates-content h3 {
+    margin-bottom: 1px;
+  }
+
+  .reveal-teammate {
+    padding: 0 3px;
+  }
+
+  .reveal-navigation {
+    height: 38px;
+    min-height: 38px;
+    max-height: 38px;
+    margin-top: auto;
+  }
+
+  .reveal-nav-button {
+    height: 36px;
+    padding: 6px 12px;
+  }
+
+  .reveal-exit-button {
+    margin-top: 1px;
+    padding: 3px 8px;
+  }
+}
+
+
+/* Final reveal layout: allocate flexible space to the card, keep team and navigation together. */
+.reveal-page {
+  min-height: 100dvh;
+  min-height: 100svh;
+  padding: 10px 16px 12px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.reveal-header,
+.reveal-progress,
+.reveal-player-name-slot,
+.reveal-instruction,
+.reveal-teammates-slot,
+.reveal-navigation,
+.reveal-exit-button {
+  flex: 0 0 auto;
+}
+
+.reveal-player-name-slot {
+  margin-top: clamp(6px, 1.5dvh, 14px) !important;
+}
+
+/* The card takes the largest size allowed by both screen width and height. */
+.reveal-card-container {
+  width: min(calc(100vw - 32px), calc((100dvh - 300px) * 0.673));
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 300px);
+  aspect-ratio: 373 / 554;
+  height: auto;
+  flex: 0 1 auto;
+  min-height: 0;
+  margin-top: clamp(4px, 1dvh, 10px);
+  align-self: center;
+}
+
+.reveal-instruction {
+  margin-top: clamp(5px, 1dvh, 9px);
+}
+
+/* Keep the team section close to the bottom controls; don't spend space between them. */
+.reveal-teammates-slot {
+  width: min(100%, 400px);
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin-top: clamp(4px, 0.8dvh, 8px);
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+.reveal-teammates-content {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.reveal-teammates-content h3 {
+  font-size: clamp(0.72rem, 2.8vw, 1rem) !important;
+  line-height: 1.2;
+  margin: 0 0 3px;
+}
+
+.reveal-teammates-list {
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.reveal-teammate {
+  padding: 1px 4px;
+  line-height: 1.25;
+}
+
+.reveal-teammate span {
+  display: block;
+  max-width: 100%;
+  font-size: clamp(0.75rem, 3vw, 1rem) !important;
+  line-height: 1.25 !important;
+  overflow-wrap: anywhere;
+}
+
+.reveal-navigation {
+  position: static;
+  width: min(100%, 400px);
+  height: 50px;
+  min-height: 50px;
+  max-height: 50px;
+  margin: clamp(6px, 1.2dvh, 12px) 0 0;
+  transform: none;
+  z-index: auto;
+}
+
+.reveal-nav-button {
+  height: 46px;
+}
+
+.reveal-exit-button {
+  position: static;
+  margin: 2px 0 0;
+  padding: 6px 12px;
+  transform: none;
+  z-index: auto;
+}
+
+/* Short screens: prioritize fitting the whole sequence without collisions. */
+@media (max-height: 700px) {
+  .reveal-page {
+    padding-top: 6px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .reveal-card-container {
+    width: min(calc(100vw - 32px), calc((100dvh - 250px) * 0.673));
+    max-height: calc(100dvh - 250px);
+  }
+
+  .reveal-teammates-slot {
+    margin-top: 4px;
+  }
+
+  .reveal-navigation {
+    margin-top: 6px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .reveal-page {
+    padding: 4px 16px 5px !important;
+  }
+
+  .reveal-card-container {
+    width: min(calc(100vw - 32px), calc((100dvh - 175px) * 0.673));
+    max-height: calc(100dvh - 175px);
+    margin-top: 2px;
+  }
+
+  .reveal-teammates-slot {
+    margin-top: 2px;
+  }
+
+  .reveal-navigation {
+    height: 36px;
+    min-height: 36px;
+    max-height: 36px;
+    margin-top: 3px;
+  }
+
+  .reveal-nav-button {
+    height: 34px;
+    padding: 5px 10px;
+  }
+
+  .reveal-exit-button {
+    margin-top: 1px;
+    padding: 2px 8px;
+  }
+}
+
+/* First reveal only: collapse the empty Next Player navigation slot.
+   Once the button appears, the existing layout remains unchanged. */
+.reveal-navigation:empty {
+  display: none;
+}
+
+/* Larger Team Reveal text on phones and tablets; desktop stays unchanged. */
+@media (max-width: 850px) {
+  .reveal-teammates-content h3 {
+    font-size: clamp(0.9rem, 3.6vw, 1.05rem) !important;
+  }
+
+  .reveal-teammate span {
+    font-size: clamp(0.95rem, 3.8vw, 1.1rem) !important;
+    line-height: 1.3 !important;
+  }
+
+  .teammate-role {
+    font-size: clamp(0.85rem, 3.2vw, 1rem) !important;
+  }
+}
