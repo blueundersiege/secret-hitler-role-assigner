@@ -2019,3 +2019,17 @@ button {
 .game-room-players {
   overscroll-behavior-y: auto;
 }
+
+/* Hide the visible scrollbars while keeping both player lists scrollable. */
+.players-container,
+.game-room-players {
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* Legacy Microsoft browsers */
+}
+
+.players-container::-webkit-scrollbar,
+.game-room-players::-webkit-scrollbar {
+  display: none;              /* Chrome, Edge, Safari */
+  width: 0;
+  height: 0;
+}
