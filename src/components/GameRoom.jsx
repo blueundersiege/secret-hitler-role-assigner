@@ -86,16 +86,6 @@ function GameRoom({ selectedPlayers, onRemovePlayer, onCreateGame }) {
           className="create-room-online-button"
           disabled={!canCreateGame}
           onClick={() => window.alert("Online rooms are coming soon!")}
-          style={
-            !canCreateGame
-              ? {
-                  backgroundColor: "#2e343e",
-                  color: "#747b87",
-                  cursor: "not-allowed",
-                  opacity: 1,
-                }
-              : undefined
-          }
         >
           Create Room Online
         </button>
