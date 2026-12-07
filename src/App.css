@@ -1499,7 +1499,7 @@ button {
   min-height: 0;
   max-height: none;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior-y: auto;
 }
 
 .game-room-player {
