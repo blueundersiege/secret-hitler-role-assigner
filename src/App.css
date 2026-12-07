@@ -1499,7 +1499,7 @@ button {
   min-height: 0;
   max-height: none;
   overflow-y: auto;
-  overscroll-behavior-y: auto;
+  overscroll-behavior: contain;
 }
 
 .game-room-player {
@@ -1563,7 +1563,8 @@ button {
   color: #ffffff;
 }
 
-.game-room-actions .create-game-button:disabled {
+.game-room-actions .create-game-button:disabled,
+.game-room-actions .create-room-online-button:disabled {
   background: #353a45;
   color: #777e8b;
   cursor: not-allowed;
@@ -2011,4 +2012,10 @@ button {
   .teammate-role {
     font-size: clamp(0.85rem, 3.2vw, 1rem) !important;
   }
+}
+
+/* Allow page scrolling to continue when the Game Room player list
+   reaches its scroll boundary, matching the Saved Players list. */
+.game-room-players {
+  overscroll-behavior-y: auto;
 }
