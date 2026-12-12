@@ -339,10 +339,46 @@ function App() {
 
   useEffect(() => {
     const handleStorageChange = (event) => {
-      if (
-        event.key === ACTIVE_ONLINE_ROOM_KEY &&
-        event.newValue
-      ) {
+      // Synchronise Local Game changes across tabs.
+      if (event.key === OFFLINE_GAME_STORAGE_KEY) {
+        if (!event.newValue) {
+          // Another tab ended the Local Game.
+          setGamePlayers([]);
+          setCurrentPlayerIndex(0);
+          setRoomCode("");
+          setOfflineLastActive(Date.now());
+          setPage("room");
+          setIsRestoringSession(false);
+          window.history.replaceState({}, "", "/");
+          return;
+        }
+
+        const savedGame = loadOfflineGameFromStorage();
+
+        if (savedGame) {
+          const savedPage =
+            savedGame.page === "board" ? "board" : "reveal";
+
+          setGamePlayers(savedGame.players);
+          setCurrentPlayerIndex(savedGame.currentPlayerIndex ?? 0);
+          setOfflineLastActive(savedGame.lastActive);
+          setRoomCode(savedGame.roomCode);
+          setPage(savedPage);
+
+          window.history.replaceState(
+            {},
+            "",
+            savedPage === "board"
+              ? getPlayRoute(savedGame.roomCode)
+              : getRevealRoute(savedGame.roomCode)
+          );
+        }
+
+        return;
+      }
+
+      // Re-check online sessions when another tab changes the session.
+      if (event.key === ACTIVE_ONLINE_ROOM_KEY) {
         setIsRestoringSession(true);
         setSessionCheckVersion((version) => version + 1);
       }
@@ -373,16 +409,18 @@ function App() {
       gamePlayers.length > 0 &&
       roomCode
     ) {
-      localStorage.setItem(
-        OFFLINE_GAME_STORAGE_KEY,
-        JSON.stringify({
-          roomCode,
-          players: gamePlayers,
-          currentPlayerIndex,
-          page,
-          lastActive: offlineLastActive,
-        })
-      );
+        const savedGame = JSON.stringify({
+        roomCode,
+        players: gamePlayers,
+        currentPlayerIndex,
+        page,
+        lastActive: offlineLastActive,
+      });
+
+      // Avoid writing identical data and triggering needless cross-tab updates.
+      if (localStorage.getItem(OFFLINE_GAME_STORAGE_KEY) !== savedGame) {
+        localStorage.setItem(OFFLINE_GAME_STORAGE_KEY, savedGame);
+      }
     }
   }, [page, gamePlayers, currentPlayerIndex, roomCode, offlineLastActive]);
 
