@@ -178,7 +178,7 @@ export default function OnlineRoom({
     };
   }, [isHost, authReady, room?.status, roomCode, user]);
 
-  // Only closing the Name Selection page schedules deletion after five seconds.
+  // Only closing the Name Selection page schedules deletion after thirty seconds.
   // Refreshing within that period cancels the pending deletion.
   // Reveal pages use the 30-minute inactivity timeout instead.
   useEffect(() => {
@@ -191,21 +191,7 @@ export default function OnlineRoom({
       return undefined;
     }
 
-    let cancelled = false;
     let closeRequestSent = false;
-
-    user.getIdToken()
-      .then((token) => {
-        if (!cancelled) {
-          hostCloseTokenRef.current = token;
-        }
-      })
-      .catch((error) => {
-        console.error(
-          "Could not prepare host close request:",
-          error
-        );
-      });
 
     const scheduleClose = () => {
       if (
@@ -254,7 +240,6 @@ export default function OnlineRoom({
     window.addEventListener("beforeunload", scheduleClose);
 
     return () => {
-      cancelled = true;
       window.removeEventListener("pagehide", scheduleClose);
       window.removeEventListener("beforeunload", scheduleClose);
     };
@@ -427,7 +412,7 @@ export default function OnlineRoom({
     }
 
     let cancelled = false;
-    let intervalId;
+    let timeoutId;
 
     const loadGameState = async () => {
       try {
@@ -448,15 +433,20 @@ export default function OnlineRoom({
             error.message || "Could not synchronize the game."
           );
         }
+      } finally {
+        // Schedule the next poll only after this request finishes.
+        // Slow connections therefore cannot accumulate overlapping requests.
+        if (!cancelled) {
+          timeoutId = window.setTimeout(loadGameState, 2000);
+        }
       }
     };
 
     loadGameState();
-    intervalId = setInterval(loadGameState, 2000);
 
     return () => {
       cancelled = true;
-      clearInterval(intervalId);
+      window.clearTimeout(timeoutId);
     };
   }, [roomCode, user, gameStarted]);
 
