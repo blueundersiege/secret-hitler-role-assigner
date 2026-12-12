@@ -87,6 +87,61 @@ async function endOnlineRoomOnServer(roomCode, user) {
   return data;
 }
 
+
+const SITE_LICENSE = `MIT License
+
+Copyright (c) 2026 BlueUnderSiege
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`;
+
+function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <span>© 2026 </span>
+      <span className="license-hover">
+        <a
+          href="https://opensource.org/license/mit/"
+          className="site-footer-link"
+          aria-label="Open the MIT License"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Copyright
+        </a>
+        <span className="license-popover" role="tooltip">
+          <strong>MIT License</strong>
+          <pre>{SITE_LICENSE}</pre>
+        </span>
+      </span>
+      <span className="site-footer-separator">·</span>
+      <a
+        className="site-footer-link"
+        href="https://github.com/blueundersiege/secret-hitler-role-assigner"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        BlueUnderSiege
+      </a>
+    </footer>
+  );
+}
+
 function App() {
   // A direct Online Room URL can render immediately; OnlineRoom's Firebase
   // listener validates it. Avoid waiting for a second session lookup first.
@@ -916,6 +971,7 @@ function App() {
           authReady={authReady}
           onBack={handleExitOnlineRoom}
         />
+        <SiteFooter />
       </>
     );
   }
@@ -931,6 +987,7 @@ function App() {
           onStartGame={handleStartGame}
           onExitGame={handleExitGame}
         />
+        <SiteFooter />
       </>
     );
   }
@@ -943,6 +1000,7 @@ function App() {
           players={gamePlayers}
           onBack={handleBackToRoom}
         />
+        <SiteFooter />
       </>
     );
   }
@@ -983,6 +1041,7 @@ function App() {
       <footer className="app-footer">
         <p>Prepare your players. Let the game begin.</p>
       </footer>
+      <SiteFooter />
     </div>
   );
 }
