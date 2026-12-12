@@ -1,0 +1,59 @@
+
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "rooms": {
+      "$roomCode": {
+        ".read": "auth != null",
+
+        ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() === auth.uid && newData.child('status').val() === 'waiting' && newData.child('playerCount').isNumber() && newData.child('playerCount').val() >= 5 && newData.child('playerCount').val() <= 10) || (newData.val() === null && data.child('hostUid').val() === auth.uid && data.child('status').val() === 'waiting'))",
+
+        ".validate": "newData.hasChildren(['status', 'hostUid', 'createdAt', 'playerCount', 'players']) && !newData.child('game').exists()",
+
+        "status": {
+          ".write": "auth != null && data.parent().child('hostUid').val() === auth.uid && ((data.val() === 'waiting' && (newData.val() === 'started' || newData.val() === 'ended')) || (data.val() === 'started' && newData.val() === 'ended'))",
+          ".validate": "newData.val() === 'waiting' || newData.val() === 'started' || newData.val() === 'ended'"
+        },
+
+        "players": {
+          "$slot": {
+            ".write": "auth != null && root.child('rooms').child($roomCode).child('status').val() === 'waiting' && ((data.child('claimed').val() !== true && !data.child('uid').exists() && newData.child('claimed').val() === true && newData.child('uid').val() === auth.uid && newData.child('name').val() === data.child('name').val() && newData.child('claimedAt').isNumber()) || (data.child('uid').val() === auth.uid && newData.child('claimed').val() === false && !newData.child('uid').exists() && newData.child('name').val() === data.child('name').val()))",
+
+            ".validate": "newData.hasChildren(['name', 'claimed'])",
+
+            "name": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+            },
+
+            "claimed": {
+              ".validate": "newData.isBoolean()"
+            },
+
+            "uid": {
+              ".validate": "newData.isString()"
+            },
+
+            "claimedAt": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+
+        "game": {
+          ".write": false
+        }
+      }
+    },
+
+    "roomPrivate": {
+      "$roomCode": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": false
+        }
+      }
+    }
+  }
+}
