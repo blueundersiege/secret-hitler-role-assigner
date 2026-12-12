@@ -90,9 +90,7 @@ async function endOnlineRoomOnServer(roomCode, user) {
 function App() {
   // A direct Online Room URL can render immediately; OnlineRoom's Firebase
   // listener validates it. Avoid waiting for a second session lookup first.
-  const [isRestoringSession, setIsRestoringSession] = useState(
-    () => !/^\/online-room=[A-Z]{5}$/.test(window.location.pathname)
-  );
+  const [isRestoringSession, setIsRestoringSession] = useState(true);
 
   const [toast, setToast] = useState("");
   const [exitingPlayerIds, setExitingPlayerIds] = useState([]);
@@ -181,9 +179,6 @@ function App() {
 
     const restoreActiveGame = async () => {
       try {
-        // The requested URL already identifies the online room. Let its
-        // own Firebase listener load it instead of making a duplicate get().
-        if (initialRoomMatch) return;
 
         let onlineSession = null;
 
