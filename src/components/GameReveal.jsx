@@ -93,6 +93,7 @@ function GameReveal({
 
       {/* Large animated card */}
       <div
+        key={currentPlayer.id}
         className={`reveal-card-container ${
           revealed ? "card-flipped" : ""
         }`}
