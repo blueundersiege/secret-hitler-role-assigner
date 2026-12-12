@@ -1,9 +1,9 @@
-function PlayerCard({ player, isSelected, isDisabled, onTogglePlayer, onDeletePlayer }) {
+function PlayerCard({ player, isSelected, isDisabled, isExiting, onTogglePlayer, onDeletePlayer }) {
   return (
     <div
-      className={`player-card ${isSelected ? "selected" : ""} ${isDisabled ? "disabled" : ""}`}
+      className={`player-card ${isSelected ? "selected" : ""} ${isDisabled ? "disabled" : ""} ${isExiting ? "is-exiting" : ""}`}
       onClick={() => {
-        if (!isDisabled) onTogglePlayer(player.id);
+        if (!isDisabled && !isExiting) onTogglePlayer(player.id);
       }}
       role="button"
       aria-disabled={isDisabled}
@@ -11,7 +11,7 @@ function PlayerCard({ player, isSelected, isDisabled, onTogglePlayer, onDeletePl
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          if (!isDisabled) onTogglePlayer(player.id);
+          if (!isDisabled && !isExiting) onTogglePlayer(player.id);
         }
       }}
     >
@@ -24,6 +24,7 @@ function PlayerCard({ player, isSelected, isDisabled, onTogglePlayer, onDeletePl
 
         <button
           className="delete-player-button"
+          disabled={isExiting}
           onClick={(event) => {
             event.stopPropagation();
             onDeletePlayer(player.id);

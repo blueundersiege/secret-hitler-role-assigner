@@ -12,8 +12,10 @@ function GameBoard({ players, onBack }) {
   const activePlayerId = useRef(null);
 
   const isLargeGame = players.length >= 9;
+  const isSmallGame = players.length <= 6;
 
   const isPlayerLocked = (playerId) => {
+    if (isSmallGame) return true;
     // Players already investigated are always accessible
     if (checkedPlayers.includes(playerId)) return false;
 
@@ -37,7 +39,7 @@ function GameBoard({ players, onBack }) {
   };
 
   const startHold = (player) => {
-    if (isPlayerLocked(player.id)) return;
+    if (isSmallGame || isPlayerLocked(player.id)) return;
 
     clearTimeout(holdTimer.current);
 
@@ -107,13 +109,19 @@ function GameBoard({ players, onBack }) {
         <p>Game Board</p>
       </header>
 
-      {isLargeGame && (
+      {(isSmallGame || isLargeGame) && (
         <div className="game-board-status">
-          {permanentLock
-            ? "🔒 Investigation limit reached"
-            : firstCheckLock
-            ? "🔒 Other players locked for 2 minutes"
-            : `${checkedPlayers.length} affiliation(s) checked`}
+          {isSmallGame ? (
+            <span>
+              Investigation is unavailable in 5–6 player games.
+            </span>
+          ) : permanentLock ? (
+            "🔒 Investigation limit reached"
+          ) : firstCheckLock ? (
+            "🔒 Other players locked for 2 minutes"
+          ) : (
+            `${checkedPlayers.length} affiliation(s) checked`
+          )}
         </div>
       )}
 
@@ -156,7 +164,7 @@ function GameBoard({ players, onBack }) {
                 <span className="game-board-hint">
                   {alreadyChecked
                     ? "Hold to check again"
-                    : "Hold to Reveal"}
+                    : "Hold to Reveal 🔍"}
                 </span>
               )}
             </button>

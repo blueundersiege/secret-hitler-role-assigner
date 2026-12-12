@@ -1,7 +1,22 @@
+import { useEffect, useRef } from "react";
 import GameRoomPlayer from "./GameRoomPlayer";
 
-function GameRoom({ selectedPlayers, onRemovePlayer, onCreateGame }) {
-  const playerCount = selectedPlayers.length;
+function GameRoom({ selectedPlayers, exitingPlayerIds, onRemovePlayer, onCreateGame, onCreateOnlineRoom }) {
+  const playersContainerRef = useRef(null);
+  const previousPlayerCount = useRef(selectedPlayers.length);
+
+  useEffect(() => {
+    if (selectedPlayers.length > previousPlayerCount.current) {
+      const container = playersContainerRef.current;
+
+      container?.scrollTo({
+        top: container.scrollHeight,
+        behavior: "smooth",
+      });
+    }
+
+    previousPlayerCount.current = selectedPlayers.length;
+  }, [selectedPlayers.length]);const playerCount = selectedPlayers.length;
   const canCreateGame = playerCount >= 5 && playerCount <= 10;
 
   const rulesByPlayerCount = {
@@ -54,11 +69,12 @@ function GameRoom({ selectedPlayers, onRemovePlayer, onCreateGame }) {
           Select players to add them to the Game Room.
         </p>
       ) : (
-        <div className="game-room-players">
+        <div className="game-room-players" ref={playersContainerRef}>
           {selectedPlayers.map((player) => (
             <GameRoomPlayer
               key={player.id}
               player={player}
+              isExiting={exitingPlayerIds.includes(player.id)}
               onRemovePlayer={onRemovePlayer}
             />
           ))}
@@ -85,7 +101,7 @@ function GameRoom({ selectedPlayers, onRemovePlayer, onCreateGame }) {
           type="button"
           className="create-room-online-button"
           disabled={!canCreateGame}
-          onClick={() => window.alert("Online rooms are coming soon!")}
+          onClick={onCreateOnlineRoom}
         >
           Create Room Online
         </button>
