@@ -1,8 +1,8 @@
 # Secret Hitler Role Assigner
 
 A browser-based companion application for setting up and managing
-**Secret Hitler** games. It supports local pass-and-play games as well
-as online rooms where players can join from separate devices.
+**Secret Hitler** games. The application supports local pass-and-play
+games and online rooms for players joining from separate devices.
 
 ## Features
 
@@ -11,23 +11,25 @@ as online rooms where players can join from separate devices.
 -   **Game Setup** -- Create games with 5--10 players.
 -   **Automatic Role Assignment** -- Randomly distribute Liberal,
     Fascist, and Hitler roles according to the player count.
--   **Private Role Reveal** -- Reveal each player's role with a
-    press-and-hold animated card.
--   **Team Information** -- Show the appropriate Fascist and Hitler
-    teammate information according to the game rules.
+-   **Private Role Reveal** -- Reveal assigned roles through a
+    press-and-hold animated card interaction.
+-   **Team Information** -- Display teammate information according to
+    the game's player-count rules.
 -   **Local Game Board** -- Display players and manage affiliation
     investigations.
--   **Investigation Restrictions** -- Apply investigation limits based
-    on player count and previous checks.
--   **Online Rooms** -- Create and join rooms using a room code and
-    select an available player name.
--   **Online Game Synchronisation** -- Synchronise online game progress
-    and shared game state across connected players.
--   **Session Restoration** -- Restore active local or online game
-    sessions after a refresh and keep same-browser tabs aligned with the
-    active session.
--   **Room Lifecycle Management** -- Manage room exits and inactivity
-    using the online backend.
+-   **Investigation Restrictions** -- Apply access restrictions based on
+    player count and previous investigations.
+-   **Online Rooms** -- Create and join rooms using a room code;
+    participants claim an available player name.
+-   **Online Game Synchronisation** -- Share online room and game state
+    between connected players.
+-   **Session Restoration** -- Restore active local or online sessions
+    after refresh and prioritise an active session over unrelated
+    application URLs.
+-   **Cross-Tab Synchronisation** -- Synchronise local game progression
+    and page changes between tabs on the same browser origin.
+-   **Room Lifecycle Management** -- Handle online room exits and
+    inactivity through the online backend.
 -   **Responsive Design** -- Interface designed for desktop and mobile
     devices.
 
@@ -35,14 +37,14 @@ as online rooms where players can join from separate devices.
 
 The application supports games with 5--10 players.
 
-   Players   Liberals   Fascists   Hitler
-  --------- ---------- ---------- --------
-      5         3          1         1
-      6         4          1         1
-      7         4          2         1
-      8         5          2         1
-      9         5          3         1
-     10         6          3         1
+| Players | Liberals | Fascists | Hitler |
+|:---:|:---:|:---:|:---:|
+| 5 | 3 | 1 | 1 |
+| 6 | 4 | 1 | 1 |
+| 7 | 4 | 2 | 1 |
+| 8 | 5 | 2 | 1 |
+| 9 | 5 | 3 | 1 |
+| 10 | 6 | 3 | 1 |
 
 ### Team Knowledge
 
@@ -69,11 +71,11 @@ players:
 -   **Build Tool:** Vite
 -   **Styling:** CSS
 -   **Programming Language:** JavaScript
--   **Online Authentication & Realtime Data:** Firebase Authentication
-    and Firebase Realtime Database
+-   **Authentication & Realtime Database:** Firebase Authentication and
+    Firebase Realtime Database
 -   **Online Backend:** Cloudflare Workers
--   **Room Activity Storage:** Cloudflare D1
--   **Deployment:** Vercel (frontend) and Cloudflare (backend)
+-   **Room Activity Database:** Cloudflare D1
+-   **Frontend Deployment:** Vercel
 
 ## Getting Started
 
@@ -104,17 +106,23 @@ Follow these instructions to run the frontend locally.
     npm install
     ```
 
-4.  Configure Firebase. Create a Firebase project, enable **Anonymous**
-    sign-in in Firebase Authentication, and create a Realtime Database.
-    Add the project's web configuration to `src/firebase.js` and
-    configure the database rules required by the application.
+4.  Configure Firebase:
 
-5.  Configure the Cloudflare Worker. Deploy the Worker used by the
-    application and configure its required environment variables and D1
-    database bindings. Update the Worker endpoint in the frontend if
-    your deployment uses a different URL. The Worker and database must
-    be configured for online room creation, room lifecycle management,
-    and online game operations.
+    -   Create a Firebase project.
+    -   Enable **Anonymous** sign-in in Firebase Authentication.
+    -   Create a Firebase Realtime Database.
+    -   Add the Firebase web-app configuration to the project's Firebase
+        configuration file.
+    -   Configure database rules appropriate for the application's room
+        operations.
+
+5.  Configure the Cloudflare backend:
+
+    -   Deploy the Cloudflare Worker used by the application.
+    -   Configure the Worker's required environment variables and D1
+        database bindings.
+    -   Ensure the frontend Worker endpoint matches the deployed Worker
+        URL.
 
 6.  Start the development server:
 
@@ -122,7 +130,7 @@ Follow these instructions to run the frontend locally.
     npm run dev
     ```
 
-7.  Open the local URL displayed in your terminal, usually:
+7.  Open the local URL shown in the terminal, usually:
 
     ``` text
     http://localhost:5173
@@ -130,13 +138,13 @@ Follow these instructions to run the frontend locally.
 
 ### Production Build
 
-To generate an optimized production build:
+Create an optimized production build:
 
 ``` bash
 npm run build
 ```
 
-To preview the production build locally:
+Preview the production build locally:
 
 ``` bash
 npm run preview
@@ -158,8 +166,7 @@ The frontend can be deployed using [Vercel](https://vercel.com/).
 5.  Set the output directory to `dist`.
 6.  Configure the required Firebase settings and deploy.
 
-For client-side routes, include a `vercel.json` file in the project
-root:
+For client-side routing, add a `vercel.json` file to the project root:
 
 ``` json
 {
@@ -174,35 +181,25 @@ root:
 
 ### Online Backend
 
-Online functionality also requires the configured Firebase project and
-Cloudflare Worker/D1 backend. Deploy and configure these services
-separately from the Vercel frontend. Do not commit private service
+Online functionality also requires the Firebase project and Cloudflare
+Worker/D1 backend to be deployed and configured. These services are
+deployed separately from the Vercel frontend. Do not commit private
 credentials or secrets to the repository.
 
-## Session Behaviour
+## Session Behaviour & Limitations
 
--   Local games are saved in browser storage so an active game can be
-    restored after a page refresh.
--   Active game state takes priority over unrelated app URLs when the
-    application restores a session.
--   Same-origin browser tabs respond to local game session changes,
-    including player progression, page changes, and game termination.
+-   Local games are saved in browser storage and can be restored after a
+    page refresh.
+-   Local game updates are synchronised between tabs on the same browser
+    origin.
+-   Local pass-and-play games are not synchronised between separate
+    devices.
 -   Online rooms use Firebase for authentication and realtime room data,
-    with the Cloudflare backend handling server-side room operations.
--   Local browser-tab synchronisation does not mean that a local
-    pass-and-play game is shared between separate devices.
-
-## Project Limitations
-
--   Local pass-and-play games are intended for players sharing one
-    device.
--   Cross-tab local game synchronisation works between tabs on the same
-    browser origin; it does not provide cross-device local game
-    synchronisation.
+    with Cloudflare handling server-side room operations.
 -   Online play depends on the Firebase and Cloudflare services being
     correctly configured and available.
--   This is an independent companion application. It does not replace
-    the official Secret Hitler game or provide official game services.
+-   Session restoration and cross-tab behaviour depend on browser
+    storage being available and enabled.
 
 ## Disclaimer
 
@@ -217,21 +214,21 @@ MIT License
 
 Copyright (c) 2026 Neelarnab Dutta
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
